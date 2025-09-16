@@ -1,0 +1,21 @@
+apiVersion: skaffold/v4beta11
+kind: Config
+metadata:
+  name: pet-health
+build:
+  artifacts:
+    - image: pet-health/petservice
+      context: services/pets
+      docker:
+        dockerfile: Dockerfile
+manifests:
+  rawYaml:
+    - deploy/k8s/petservice.yaml
+profiles:
+  - name: local
+    activation:
+      - kubeContext: minikube
+    deploy:
+      kubectl:
+        manifests:
+          - deploy/k8s/petservice.yaml

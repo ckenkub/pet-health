@@ -1,0 +1,21 @@
+# Go
+bin/
+**/vendor/
+**/*.pb.go
+**/*.pb.gw.go
+**/*.swagger.json
+**/*.swagger.yaml
+*.log
+
+# Node
+node_modules/
+.next/
+
+# Env files
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

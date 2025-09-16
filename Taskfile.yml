@@ -1,0 +1,42 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task: dev
+
+  dev:
+    desc: Launch docker-compose dependencies and run the pet service locally.
+    deps: [docker:up]
+    cmds:
+      - task: service:run
+
+  proto:generate:
+    desc: Generate protobuf and gateway code via buf.
+    cmds:
+      - buf generate
+
+  lint:go:
+    desc: Run Go linters for all modules.
+    cmds:
+      - golangci-lint run ./...
+
+  test:go:
+    desc: Execute Go unit tests.
+    cmds:
+      - go test ./...
+
+  service:run:
+    dir: services/pets
+    cmds:
+      - go run ./cmd/petservice
+
+  docker:up:
+    desc: Start local infrastructure dependencies with docker compose.
+    cmds:
+      - docker compose up -d postgres
+
+  docker:down:
+    desc: Stop local infrastructure dependencies.
+    cmds:
+      - docker compose down
